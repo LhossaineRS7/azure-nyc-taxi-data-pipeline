@@ -14,3 +14,23 @@ wheels/
 *.tfstate
 *.tfstate.*
 *.tfvars
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+**/.env
+airflow_ingest/logs/*
+airflow_ingest/config/*
