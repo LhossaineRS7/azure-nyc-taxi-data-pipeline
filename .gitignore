@@ -1,36 +1,39 @@
-# Python-generated files
+# Python & Virtualenv
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+pipeline/.venv/
 
-# Virtual environments
-.venv
+# Environment variables & secrets
 .env
-# Terraform
-**/.terraform/*
+.env.*
 *.tfstate
-*.tfstate.*
-*.tfvars
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+*.tfstate.backup
 
-# Virtual environments
-.venv
-.env
-# Terraform
-**/.terraform/*
-*.tfstate
-*.tfstate.*
-*.tfvars
+# Data Lake local cache & exports (Data lives in Azure ADLS Gen2)
+data/
+pipeline/data/
+*.parquet
+*.csv.gz
+data/exports/
+pipeline/data/exports/
 
-**/.env
-airflow_ingest/logs/*
-airflow_ingest/config/*
+# dbt build artifacts & logs
+analytics/target/
+analytics/dbt_packages/
+analytics/logs/
+analytics/.user.yml
+pipeline/analytics/target/
+pipeline/analytics/dbt_packages/
+pipeline/analytics/logs/
+pipeline/analytics/.user.yml
+
+# Airflow logs
+airflow_ingest/logs/
+
+# IDE
+.idea/
+.vscode/

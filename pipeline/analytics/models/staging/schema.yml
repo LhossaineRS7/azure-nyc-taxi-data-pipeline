@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: public
+    schema: public
+    tables:
+      - name: yellow_taxi_trips
+
+models:
+  - name: stg_yellow_taxi
+    description: "Cleaned and standardized staging view for yellow taxi trip data."
+    columns:
+      - name: pickup_location_id
+        description: "TLC Taxi Zone ID where trip started."
+        tests:
+          - not_null
+      - name: dropoff_location_id
+        description: "TLC Taxi Zone ID where trip ended."
+        tests:
+          - not_null
+      - name: pickup_datetime
+        tests:
+          - not_null
+      - name: total_amount
+        tests:
+          - not_null

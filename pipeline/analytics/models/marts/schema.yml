@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: fct_taxi_trips
+    description: "Enterprise Kimball Fact table containing 4.6M yellow taxi trips."
+    columns:
+      - name: trip_id
+        description: "Primary surrogate key of the fact table."
+        tests:
+          - not_null
+      - name: total_amount
+        description: "Final billed trip cost."
+        tests:
+          - not_null

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {"name": "dataset"},
+  "title": "NYC Yellow Taxi | Demande et montants facturés — T1 2021",
+  "params": [
+    {
+      "name": "mois",
+      "value": 0,
+      "bind": {
+        "input": "select",
+        "name": "Mois : ",
+        "options": [0, 1, 2, 3],
+        "labels": ["Tout le trimestre", "Janvier", "Février", "Mars"]
+      }
+    },
+    {
+      "name": "secteur",
+      "value": "Tous",
+      "bind": {
+        "input": "select",
+        "name": "Borough : ",
+        "options": ["Tous", "Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island", "EWR", "Unknown", "N/A"]
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "(mois == 0 || datum.source_month == mois) && (secteur == 'Tous' || datum.borough == secteur)"
+    }
+  ],
+  "vconcat": [
+    {
+      "width": 580,
+      "height": 34,
+      "transform": [
+        {
+          "aggregate": [
+            {"op": "sum", "field": "total_trips", "as": "n"},
+            {"op": "sum", "field": "total_revenue", "as": "usd"}
+          ]
+        },
+        {
+          "calculate": "'Trajets : ' + format(datum.n, ',.0f') + '     |     Facturé : ' + format(datum.usd, '$,.0f') + '     |     Par trajet : ' + (datum.n > 0 ? format(datum.usd / datum.n, '$,.2f') : '—')",
+          "as": "kpis"
+        }
+      ],
+      "mark": {"type": "text", "fontSize": 15, "fontWeight": "bold"},
+      "encoding": {
+        "text": {"field": "kpis", "type": "nominal"}
+      }
+    },
+    {
+      "title": "Évolution mensuelle du nombre de trajets",
+      "width": 580,
+      "height": 100,
+      "mark": {"type": "line", "point": true, "color": "#007C83"},
+      "encoding": {
+        "x": {
+          "field": "source_month",
+          "type": "ordinal",
+          "sort": "ascending",
+          "axis": {
+            "title": null,
+            "labelAngle": 0,
+            "labelExpr": "['', 'Janvier', 'Février', 'Mars'][datum.value]"
+          }
+        },
+        "y": {
+          "aggregate": "sum",
+          "field": "total_trips",
+          "type": "quantitative",
+          "title": "Trajets",
+          "axis": {"format": "~s"}
+        }
+      }
+    },
+    {
+      "title": "Top 10 des zones de départ par montant facturé",
+      "width": 580,
+      "height": 180,
+      "transform": [
+        {
+          "aggregate": [{"op": "sum", "field": "total_revenue", "as": "usd"}],
+          "groupby": ["pickup_location_id", "zone_name"]
+        },
+        {
+          "window": [{"op": "row_number", "as": "rang"}],
+          "sort": [
+            {"field": "usd", "order": "descending"},
+            {"field": "pickup_location_id", "order": "ascending"}
+          ]
+        },
+        {"filter": "datum.rang <= 10"},
+        {
+          "calculate": "datum.zone_name + ' (' + datum.pickup_location_id + ')'",
+          "as": "zone"
+        }
+      ],
+      "mark": {"type": "bar", "color": "#007C83"},
+      "encoding": {
+        "y": {
+          "field": "zone",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null
+        },
+        "x": {
+          "field": "usd",
+          "type": "quantitative",
+          "title": "Montant facturé (USD)",
+          "axis": {"format": "~s"}
+        },
+        "tooltip": [
+          {"field": "zone", "type": "nominal", "title": "Zone de départ"},
+          {"field": "usd", "type": "quantitative", "title": "Montant facturé", "format": "$,.2f"}
+        ]
+      }
+    }
+  ],
+  "config": {"view": {"stroke": null}}
+}
